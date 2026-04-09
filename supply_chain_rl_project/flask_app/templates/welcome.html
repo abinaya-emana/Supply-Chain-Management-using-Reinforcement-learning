@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Supply Chain Optimization - RL Demo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: slideDown 1s ease-in-out;
+    }
+
+    h2 {
+      font-weight: 400;
+      font-size: 1.2em;
+      color: #dfe6e9;
+      margin-bottom: 40px;
+      animation: fadeIn 1.8s ease-in-out;
+    }
+
+    .start-btn {
+      display: inline-block;
+      padding: 14px 35px;
+      font-size: 1.1em;
+      color: #2d3436;
+      background: #fff;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      animation: popUp 1.5s ease-in-out;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.05);
+      background: #dfe6e9;
+    }
+
+    /* Background animation circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      background: rgba(255, 255, 255, 0.3);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1) {
+      width: 150px; height: 150px;
+      bottom: 10%; left: 5%;
+      animation-delay: 0s;
+    }
+
+    .circle:nth-child(2) {
+      width: 200px; height: 200px;
+      top: 15%; right: 10%;
+      animation-delay: 3s;
+    }
+
+    .circle:nth-child(3) {
+      width: 100px; height: 100px;
+      top: 30%; left: 30%;
+      animation-delay: 5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <div class="hero">
+    <h1>🏭 Supply Chain Optimization</h1>
+    <h2>Reinforcement Learning Agent for Smart Supply Chain Decisions</h2>
+
+    <a href="{{ url_for('sku_count') }}" class="start-btn">Start Product Simulation 🚀</a>
+
+  </div>
+</body>
+</html>

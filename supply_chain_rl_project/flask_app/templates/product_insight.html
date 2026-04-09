@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>
+    {% if result %}{{ result.product }} - RL Insight{% else %}Product Insights{% endif %}
+  </title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+      width: 90%;
+      max-width: 700px;
+      text-align: left;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffcc00;
+      font-size: 1.8em;
+      margin-bottom: 25px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    strong {
+      color: #facc15;
+    }
+
+    .error-box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      color: #fff;
+      max-width: 600px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .error-box h2 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      margin-top: 25px;
+      text-decoration: none;
+      color: #fff;
+      padding: 12px 24px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.35);
+      transform: scale(1.05);
+    }
+
+    canvas {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- ✅ Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  {% if result %}
+  <div class="card">
+    <h2>📦 RL Insights: {{ result.product }}</h2>
+    <p><strong>Average Inventory:</strong> {{ result.avg_inventory }}</p>
+    <p><strong>Average Demand:</strong> {{ result.avg_demand }}</p>
+    <p><strong>Suggested Order Quantity:</strong> {{ result.order_qty }}</p>
+    <p><strong>Unit Cost:</strong> ₹{{ result.unit_cost }}</p>
+    <p><strong>Unit Price:</strong> ₹{{ result.unit_price }}</p>
+    <p><strong>Reward (RL Feedback):</strong> ₹{{ result.reward }}</p>
+    <p><strong>Penalty (Shortage/Holding):</strong> ₹{{ result.penalty }}</p>
+    <p><strong>Expected Net Gain:</strong> ₹{{ result.profit }}</p>
+    <p><strong>Explanation:</strong> {{ result.reason }}</p>
+
+    <!-- Chart Container -->
+    <canvas id="insightChart" width="400" height="250"></canvas>
+  </div>
+
+  <script>
+    // ✅ Safe JSON encoding for Chart.js
+    const resultData = {
+        reward: {{ result.reward|default(0)|tojson }},
+        penalty: {{ result.penalty|default(0)|tojson }},
+        profit: {{ result.profit|default(0)|tojson }}
+    };
+
+
+    const ctx = document.getElementById('insightChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Reward', 'Penalty', 'Net Gain'],
+        datasets: [{
+          label: 'RL Metrics (₹)',
+          data: [resultData.reward, resultData.penalty, resultData.profit],
+          backgroundColor: [
+            'rgba(34, 197, 94, 0.7)',  // Green
+            'rgba(239, 68, 68, 0.7)',  // Red
+            'rgba(59, 130, 246, 0.7)'  // Blue
+          ],
+          borderColor: [
+            'rgba(34, 197, 94, 1)',
+            'rgba(239, 68, 68, 1)',
+            'rgba(59, 130, 246, 1)'
+          ],
+          borderWidth: 2,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(0, 0, 0, 0.7)',
+            titleColor: '#fff',
+            bodyColor: '#fff'
+          }
+        }
+      }
+    });
+  </script>
+
+  {% elif error %}
+  <div class="error-box">
+    <h2>⚠️ No Data Found</h2>
+    <p>{{ error }}</p>
+  </div>
+
+  {% else %}
+  <div class="error-box">
+    <h2>ℹ️ No Product Selected</h2>
+    <p>Please choose a product from the insights menu.</p>
+  </div>
+  {% endif %}
+
+  <a href="{{ url_for('product_insight_menu') }}" class="back-btn">⬅ Back to Product Menu</a>
+
+</body>
+</html>

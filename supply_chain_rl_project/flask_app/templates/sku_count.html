@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select SKUs - Supply Chain Optimization</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.6em;
+      margin-bottom: 10px;
+      animation: slideDown 1s ease-in-out;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #e0e0e0;
+      margin-bottom: 35px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      animation: fadeIn 1.8s ease-in-out;
+    }
+
+    label {
+      font-size: 1.2em;
+      font-weight: 500;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    input[type="number"] {
+      width: 100px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1.1em;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="submit"] {
+      background-color: #fff;
+      color: #2d3436;
+      font-weight: 600;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1em;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #dfe6e9;
+      transform: scale(1.05);
+    }
+
+    a.back-link {
+      color: #fff;
+      text-decoration: none;
+      margin-top: 25px;
+      display: inline-block;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    /* Background floating circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      background: rgba(255, 255, 255, 0.3);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1) {
+      width: 150px; height: 150px;
+      bottom: 10%; left: 5%;
+      animation-delay: 0s;
+    }
+
+    .circle:nth-child(2) {
+      width: 200px; height: 200px;
+      top: 15%; right: 10%;
+      animation-delay: 3s;
+    }
+
+    .circle:nth-child(3) {
+      width: 100px; height: 100px;
+      top: 30%; left: 30%;
+      animation-delay: 5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <h1>📦 Choose Number of SKUs</h1>
+  <p>Specify how many unique products you want to optimize in the supply chain simulation.</p>
+
+  <form method="POST" action="{{ url_for('sku_count') }}">
+    <label for="num_skus">Enter SKU Count:</label>
+    <input type="number" id="num_skus" name="num_skus" min="1" max="10" required>
+    <br>
+    <input type="submit" value="Next ➜">
+  </form>
+
+  <a href="{{ url_for('welcome') }}" class="back-link">⬅ Back to Home</a>
+</body>
+</html>
+
+<div style="margin-top: 30px;">
+  <a href="{{ url_for('product_insight_menu') }}" 
+     style="padding: 12px 25px; 
+            background-color: #fff;
+            color: #333; 
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;">
+     🔍 View Product Insights
+  </a>
+</div>
